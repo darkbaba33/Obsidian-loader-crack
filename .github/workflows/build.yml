@@ -22,21 +22,27 @@ jobs:
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev libltdl-dev
         pip3 install --user buildozer cython
         
-    - name: Override buildozer SDK
+    - name: Setup Android SDK properly
       run: |
-        # Buildozer'in bozuk build-tools indirmesini engellemek icin manuel SDK kuruyoruz
         mkdir -p $HOME/.buildozer/android/platform/android-sdk
         cd $HOME/.buildozer/android/platform/android-sdk
         wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip
         unzip -q commandlinetools-linux-9477386_latest.zip
         mkdir -p cmdline-tools/latest
         mv cmdline-tools/bin cmdline-tools/lib cmdline-tools/source.properties cmdline-tools/NOTICE.txt cmdline-tools/latest/ 2>/dev/null || true
-        yes | cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
-        cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" > /dev/null 2>&1 || true
+        
+        # Buildozer'in aradigi eski yollari olustur
+        mkdir -p tools/bin
+        ln -s $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager tools/bin/sdkmanager
+        ln -s $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/avdmanager tools/bin/avdmanager
+        
+        yes | tools/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+        tools/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" > /dev/null 2>&1 || true
         
     - name: Build with Buildozer
       run: |
         export PATH=$PATH:$HOME/.local/bin
+        export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
         buildozer android debug
         
     - name: Upload APK Artifact
