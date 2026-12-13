@@ -30,12 +30,9 @@ jobs:
         unzip -q commandlinetools-linux-9477386_latest.zip
         mkdir -p cmdline-tools/latest
         mv cmdline-tools/bin cmdline-tools/lib cmdline-tools/source.properties cmdline-tools/NOTICE.txt cmdline-tools/latest/ 2>/dev/null || true
-        
-        # Buildozer'in aradigi eski yollari olustur
         mkdir -p tools/bin
         ln -s $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager tools/bin/sdkmanager
         ln -s $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/avdmanager tools/bin/avdmanager
-        
         yes | tools/bin/sdkmanager --licenses > /dev/null 2>&1 || true
         tools/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" > /dev/null 2>&1 || true
         
