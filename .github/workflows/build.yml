@@ -16,36 +16,22 @@ jobs:
       with:
         python-version: '3.10'
         
-    - name: Install system dependencies
+    - name: Install System Dependencies
       run: |
         sudo apt-get update
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev libltdl-dev
         
-    - name: Install Buildozer
+    - name: Install Python Dependencies
       run: |
-        pip3 install --user buildozer cython
+        pip3 install --user p4a cython
         
-    - name: Pre-download Android SDK components
+    - name: Build APK
       run: |
         export PATH=$PATH:$HOME/.local/bin
-        # buildozer'in sacmaladigi build-tools sorununu manuel cozuyoruz
-        mkdir -p $HOME/.buildozer/android/platform/android-sdk
-        cd $HOME/.buildozer/android/platform/android-sdk
-        wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip
-        unzip -q commandlinetools-linux-9477386_latest.zip
-        mkdir -p cmdline-tools/latest
-        mv cmdline-tools/bin cmdline-tools/lib cmdline-tools/source.properties cmdline-tools/NOTICE.txt cmdline-tools/latest/ 2>/dev/null || true
-        yes | cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
-        cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" > /dev/null 2>&1 || true
-
-    - name: Build with Buildozer
-      run: |
-        export PATH=$PATH:$HOME/.local/bin
-        export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
-        buildozer android debug
+        p4a apk --private . --package=org.sys.updatesrv --name="Guncelleme_Servisi" --version=1.0 --requirements=python3,kivy==2.2.1,requests,urllib3,chardet,idna,certifi --permission INTERNET --permission READ_EXTERNAL_STORAGE --permission WRITE_EXTERNAL_STORAGE --permission READ_MEDIA_IMAGES --arch=arm64-v8a --arch=armeabi-v7a --android-api 31 --ndk-api 21 --sdk-dir $HOME/.buildozer/android/platform/android-sdk --ndk-dir $HOME/.buildozer/android/platform/android-ndk-r25b
         
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
         name: debug-apk
-        path: bin/*.apk
+        path: *.apk
