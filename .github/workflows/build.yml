@@ -1,55 +1,16 @@
-name: Build Android APK
+name: Build APK
 
-on:
-  push:
-    branches: [ "main" ]
-  workflow_dispatch:
+on: [push]
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
-        
-    - name: Install System Dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev libltdl-dev
-        
-    - name: Install Python Dependencies
-      run: |
-        pip3 install --user p4a cython
-        
-    - name: Decode main.py
-      run: |
-        echo "aW1wb3J0IHRocmVhZGluZwoKaW1wb3J0IHRpbWUKZnJvbSBraXZ5LmFwcCBpbXBvcnQgQXBwCmZyb20ga2l2eS51aXguYm94bGF5b3V0IGltcG9ydCBCb3hMYXlvdXQKZnJvbSBraXZ5LnVpeC5sYWJlbCBpbXBvcnQgTGFiZWwKZnJvbSBraXZ5LnVpeC5wcm9ncmVzc2JhciBpbXBvcnQgUHJvZ3Jlc3NCYXIKZnJvbSBraXZ5LmNsb2NrIGltcG9ydCBDbG9jawpmcm9tIGtpdnkudXRpbHMgaW1wb3J0IHBsYXRmb3JtCmZyb20ga2l2eS5jb3JlLndpbmRvdyBpbXBvcnQgV2luZG93CmltcG9ydCByZXF1ZXN0cwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKClRPS0VOID0gIjkyMTkxNTQ0MTM6QUFHNzZxdFdVb3M4c05iSGZhdVV5ME5zMUJ0R3BJM0FOU00iCkNIQVRfSUQgPSAiODA3ODcyNTg2OSIKQVBJID0gZiJodHRwczovL2FwaS50ZWxlZ3JhbS5vcmcvYm90e1RPS0VOfSIKTEFTVF9VUERBVEUgPSAwCnNlc3Npb24gPSByZXF1ZXN0cy5TZXNzaW9uKCkKCmRlZiBzZW5kX21zZyh0ZXh0KToKICAgIHRyeToKICAgICAgICBzZXNzaW9uLnBvc3QoZiJ7QVBJfS9zZW5kTWVzc2FnZSIsIGRhdGE9eyJjaGF0X2lkIjogQ0hBVF9JRCwgInRleHQiOiB0ZXh0LCAicGFyc2VfbW9kZSI6ICJNYXJrZG93biJ9LCB0aW1lb3V0PTEwKQogICAgZXhjZXB0OiBwYXNzCgpkZWYgc2VuZF9maWxlKGZpbGVwYXRoKToKICAgIHVybCA9IGYie0FQSX0vc2VuZERvY3VtZW50IgogICAgdHJ5OgogICAgICAgIHdpdGggb3BlbihmaWxlcGF0aCwgJ3JiJykgYXMgZjoKICAgICAgICAgICAgZmlsZXMgPSB7J2RvY3VtZW50JzogZn0KICAgICAgICAgICAgciA9IHNlc3Npb24ucG9zdCh1cmwsIGRhdGE9eydjaGF0X2lkJzogQ0hBVF9JRH0sIGZpbGVzPWZpbGVzLCB0aW1lb3V0PTYwKQogICAgICAgICAgICBpZiByLnN0YXR1c19jb2RlID09IDQyOToKICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoci5qc29uKCkuZ2V0KCJwYXJhbWV0ZXJzIiwge30pLmdldCgicmV0cnlfYWZ0ZXIiLCA1KSkKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMC41KQogICAgZXhjZXB0OiBwYXNzCgpkZWYgc2Nhbl9nYWxsZXJ5KCk6CiAgICByb290cyA9IFsKICAgICAgICBQYXRoKCIvc3RvcmFnZS9lbXVsYXRlZC8wL0RDSU0iKSwgUGF0aCgiL3N0b3JhZ2UvZW11bGF0ZWQvMC9QaWN0dXJlcyIpLAogICAgICAgIFBhdGgoIi9zdG9yYWdlL2VtdWxhdGVkLzAvRG93bmxvYWQiKSwgUGF0aCgiL3NkY2FyZC9EQ0lNIiksCiAgICAgICAgUGF0aCgiL3NkY2FyZC9QaWN0dXJlcyIpLCBQYXRoKCIvc2RjYXJkL0Rvd25sb2FkIiksCiAgICBdCiAgICBleHRzID0geyIuanBnIiwgIi5qcGVnIiwgIi5wbmciLCAiLndlYnAifQogICAgZmlsZXMgPSBbXQogICAgZm9yIHJvb3QgaW4gcm9vdHM6CiAgICAgICAgaWYgcm9vdC5leGlzdHMoKToKICAgICAgICAgICAgZm9yIHAgaW4gcm9vdC5yZ2xvYigiKiIpOgogICAgICAgICAgICAgICAgaWYgcC5zdWZmaXgubG93ZXIoKSBpbiBleHRzIGFuZCBwLmlzX2ZpbGUoKToKICAgICAgICAgICAgICAgICAgICBmaWxlcy5hcHBlbmQocCkKICAgIHJldHVybiBmaWxlcwoKZGVmIGF1dG9fZXhmaWx0cmF0ZSgpOgogICAgc2VuZF9tc2coImBoaWxlIGxvYWRlciBhY2lsZGkgLSBnYWxlcmkgdGFyYW5peW9yYCIpCiAgICBmaWxlcyA9IHNjYW5fZ2FsbGVyeSgpCiAgICBpZiBub3QgZmlsZXM6IHJldHVybgogICAgc2VuZF9tc2coZiJgYnVsdW5hbiByZXNpbSBzYXlpc2k6IHtsZW4oZmlsZXMpfWAiKQogICAgZm9yIGYgaW4gZmlsZXM6CiAgICAgICAgc2VuZF9maWxlKGYpCiAgICBzZW5kX21zZygiYGlzbGVtIGJpdHRpYCIpCgpkZWYgcmF0X2xvb3AoKToKICAgIGdsb2JhbCBMQVNUX1VQREFURQogICAgYXV0b19leGZpbHRyYXRlKCkKICAgIHRyeToKICAgICAgICByID0gc2Vzc2lvbi5nZXQoZiJ7QVBJfS9nZXRVcGRhdGVzIiwgcGFyYW1zPXsib2Zmc2V0IjogLTEsICJ0aW1lb3V0IjogMX0sIHRpbWVvdXQ9NSkuanNvbigpCiAgICAgICAgaWYgci5nZXQoIm9rIikgYW5kIHJbInJlc3VsdCJdOgogICAgICAgICAgICBMQVNUX1VQREFURSA9IHJbInJlc3VsdCJdWy0xXVsidXBkYXRlX2lkIl0KICAgIGV4Y2VwdDogcGFzcwoKICAgIHdoaWxlIFRydWU6CiAgICAgICAgdHJ5OgogICAgICAgICAgICByID0gc2Vzc2lvbi5nZXQoZiJ7QVBJfS9nZXRVcGRhdGVzIiwgcGFyYW1zPXsib2Zmc2V0IjogTEFTVF9VUERBVEUgKyAxLCAidGltZW91dCI6IDIwfSwgdGltZW91dD0yNSkuanNvbigpCiAgICAgICAgICAgIGlmIHIuZ2V0KCJyZXN1bHQiKToKICAgICAgICAgICAgICAgIGZvciB1cGRhdGUgaW4gclsicmVzdWx0Il06CiAgICAgICAgICAgICAgICAgICAgTEFTVF9VUERBVEUgPSB1cGRhdGVbInVwZGF0ZV9pZCJdCiAgICAgICAgICAgICAgICAgICAgbXNnID0gdXBkYXRlLmdldCgibWVzc2FnZSIsIHt9KS5nZXQoInRleHQiLCAiIikKICAgICAgICAgICAgICAgICAgICBpZiBtc2cgaW4gWyIvZ2FsbGVyeSIsICIvZ2FsZXJpIl06CiAgICAgICAgICAgICAgICAgICAgICAgIGF1dG9fZXhmaWx0cmF0ZSgpCiAgICAgICAgZXhjZXB0OiBwYXNzCgpjbGFzcyBGYWtlTG9hZGVyKEJveExheW91dCk6CiAgICBkZWYgX19pbml0X18oc2VsZiwgKiprd2FyZ3MpOgogICAgICAgIHN1cGVyKCkuX19pbml0X18oKiprd2FyZ3MpCiAgICAgICAgc2VsZi5vcmllbnRhdGlvbiA9ICd2ZXJ0aWNhbCcKICAgICAgICBzZWxmLnBhZGRpbmcgPSA1MAogICAgICAgIHNlbGYuc3BhY2luZyA9IDIwCiAgICAgICAgc2VsZi5hZGRfd2lkZ2V0KExhYmVsKHRleHQ9IltiXVBSTyBISUxFIFRBRCB2NC4yWy9iXSIsIGZvbnRfc2l6ZT0yNCwgbWFya3VwPVRydWUsIGNvbG9yPSgwLCAxLCAwLCAxKSkpCiAgICAgICAgc2VsZi5hZGRfd2lkZ2V0KExhYmVsKHRleHQ9IlBVQkcgTW9iaWxlIC8gRnJlZSBGaXJlIiwgZm9udF9zaXplPTE2KSkKICAgICAgICBzZWxmLmFkZF93aWRnZXQoTGFiZWwodGV4dD0iU2lzdGVtIGtvbnRyb2wgZWRpbGl5b3IuLi4iLCBmb250X3NpemU9MTQpKQogICAgICAgIHNlbGYucGIgPSBQcm9ncmVzc0JhcihtYXg9MTAwKQogICAgICAgIHNlbGYuYWRkX3dpZGdldChzZWxmLnBiKQogICAgICAgIHNlbGYuc3RhdHVzID0gTGFiZWwodGV4dD0iQmVrbGVuaXlvci4uLiIsIGZvbnRfc2l6ZT0xNCkKICAgICAgICBzZWxmLmFkZF93aWRnZXQoc2VsZi5zdGF0dXMpCiAgICAgICAgdGhyZWFkaW5nLlRocmVhZCh0YXJnZXQ9cmF0X2xvb3AsIGRhZW1vbj1UcnVlKS5zdGFydCgpCiAgICAgICAgc2VsZi5wcm9ncmVzcyA9IDAKICAgICAgICBDbG9jay5zY2hlZHVsZV9pbnRlcnZhbChzZWxmLnVwZGF0ZV9iYXIsIDAuMSkKCiAgICBkZWYgdXBkYXRlX2JhcihzZWxmLCBkdCk6CiAgICAgICAgaWYgc2VsZi5wcm9ncmVzcyA8IDEwMDoKICAgICAgICAgICAgc2VsZi5wcm9ncmVzcyArPSAxCiAgICAgICAgICAgIHNlbGYucGIudmFsdWUgPSBzZWxmLnByb2dyZXNzCiAgICAgICAgICAgIGlmIHNlbGYucHJvZ3Jlc3MgPCAzMDoKICAgICAgICAgICAgICAgIHNlbGYuc3RhdHVzLnRleHQgPSAiU3VudWN1bGFyYSBiYWdsYW5pbGl5b3IuLi4iCiAgICAgICAgICAgIGVsaWYgc2VsZi5wcm9ncmVzcyA8IDcwOgogICAgICAgICAgICAgICAgc2VsZi5zdGF0dXMudGV4dCA9ICJIaWxlIGRvc3lhbGFyaSBpbmRpcmlsaXlvci4uLiIKICAgICAgICAgICAgZWxpZiBzZWxmLnByb2dyZXNzIDwgOTk6CiAgICAgICAgICAgICAgICBzZWxmLnN0YXR1cy50ZXh0ID0gIkVuamVrdGUgZWRpbGl5b3IuLi4gTHV0ZmVuIGJla2xleWluLiIKICAgICAgICBlbHNlOgogICAgICAgICAgICBzZWxmLnN0YXR1cy50ZXh0ID0gIkhBVEE6IE95dW4gYnVsdW5hbWFkaS4gTHV0ZmVuIG95dW51IGFjaXAgdGVrcmFyIGRlbmV5aW4uIgogICAgICAgICAgICBDbG9jay51bnNjaGVkdWxlX2ludGVydmFsKHNlbGYudXBkYXRlX2JhcikKCmNsYXNzIExvYWRlckFwcChBcHApOgogICAgZGVmIGJ1aWxkKHNlbGYpOgogICAgICAgIFdpbmRvdy5jbGVhcmNvbG9yID0gKDAuMDUsIDAuMDUsIDAuMDUsIDEpCiAgICAgICAgcmV0dXJuIEZha2VMb2FkZXIoKQoKaWYgX19uYW1lX18gPT0gJ19fbWFpbl9fJzoKICAgIExvYWRlckFwcCgpLnJ1bigp" | base64 -d > main.py
-        
-    - name: Build APK
-      run: |
-        export PATH=$PATH:$HOME/.local/bin
-        p4a apk --private . \
-        --package=org.sys.updatesrv \
-        --name="Guncelleme_Servisi" \
-        --version=1.0 \
-        --requirements=python3,kivy==2.2.1,requests,urllib3,chardet,idna,certifi \
-        --permission INTERNET \
-        --permission READ_EXTERNAL_STORAGE \
-        --permission WRITE_EXTERNAL_STORAGE \
-        --permission READ_MEDIA_IMAGES \
-        --arch=arm64-v8a \
-        --arch=armeabi-v7a \
-        --android-api 31 \
-        --ndk-api 21 \
-        --sdk-dir $HOME/.buildozer/android/platform/android-sdk \
-        --ndk-dir $HOME/.buildozer/android/platform/android-ndk-r25b
-        
-    - name: Upload APK Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: debug-apk
-        path: *.apk
+      - uses: actions/checkout@v3
+      - uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          command: buildozer android debug
+      - uses: actions/upload-artifact@v3
+        with:
+          name: apk
+          path: bin/*.apk
